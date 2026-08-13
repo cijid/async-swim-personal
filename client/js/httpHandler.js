@@ -3,24 +3,20 @@
 
   //TODO: build the swim command fetcher here
   const swimCommandFetcher = () => {
-    fetch(serverUrl)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`Network status error: ${res.status}`);
-        }
-
-        return res.json();
-      })
+    fetch("http://127.0.0.1:3000")
+      .then((res) => res.json())
       .then((data) => {
-        console.log("Swim command:", data.command);
-
-        SwimTeam.move(data.command);
+        if (data.command) {
+          console.log("Received command:", data.command);
+          SwimTeam.move(data.command);
+        }
       })
       .catch((error) => {
         console.error("AJAX Polling error:", error);
+      })
+      .finally(() => {
+        setTimeout(swimCommandFetcher, 1000);
       });
-
-    setTimeout(swimCommandFetcher, 1000);
   };
 
   swimCommandFetcher();
@@ -36,7 +32,7 @@
     $.ajax({
       type: "POST",
       data: formData,
-      url: "FILL_ME_IN",
+      url: "http://127.0.0.1:3000/media/background.jpg",
       cache: false,
       contentType: false,
       processData: false,

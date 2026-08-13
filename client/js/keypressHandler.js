@@ -1,5 +1,4 @@
-
-$('body').on('keydown', (event) => {
+$("body").on("keydown", (event) => {
   var arrowPress = event.key.match(/Arrow(Up|Down|Left|Right)/);
   if (arrowPress) {
     var direction = arrowPress[1];
@@ -7,4 +6,4 @@ $('body').on('keydown', (event) => {
   }
 });
 
-console.log('Client is running in the browser!');
+console.log("Client is running in the browser!");

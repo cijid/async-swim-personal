@@ -1,10 +1,29 @@
-(function() {
-
-  const serverUrl = 'http://127.0.0.1:3000';
-
+(function () {
+  const serverUrl = "http://127.0.0.1:3000";
 
   //TODO: build the swim command fetcher here
+  const swimCommandFetcher = () => {
+    fetch(serverUrl)
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`Network status error: ${res.status}`);
+        }
 
+        return res.json();
+      })
+      .then((data) => {
+        console.log("Swim command:", data.command);
+
+        SwimTeam.move(data.command);
+      })
+      .catch((error) => {
+        console.error("AJAX Polling error:", error);
+      });
+
+    setTimeout(swimCommandFetcher, 1000);
+  };
+
+  swimCommandFetcher();
 
   /////////////////////////////////////////////////////////////////////
   // The ajax file uploader is provided for your convenience!
@@ -13,37 +32,36 @@
 
   const ajaxFileUpload = (file) => {
     var formData = new FormData();
-    formData.append('file', file);
+    formData.append("file", file);
     $.ajax({
-      type: 'POST',
+      type: "POST",
       data: formData,
-      url: 'FILL_ME_IN',
+      url: "FILL_ME_IN",
       cache: false,
       contentType: false,
       processData: false,
       success: () => {
         // reload the page
         window.location = window.location.href;
-      }
+      },
     });
   };
 
-  $('form').on('submit', function(e) {
+  $("form").on("submit", function (e) {
     e.preventDefault();
 
-    var form = $('form .file')[0];
+    var form = $("form .file")[0];
     if (form.files.length === 0) {
-      console.log('No file selected!');
+      console.log("No file selected!");
       return;
     }
 
     var file = form.files[0];
-    if (file.type !== 'image/jpeg') {
-      console.log('Not a jpg file!');
+    if (file.type !== "image/jpeg") {
+      console.log("Not a jpg file!");
       return;
     }
 
     ajaxFileUpload(file);
   });
-
 })();

@@ -11,8 +11,9 @@
   "license": "ISC",
   "dependencies": {
     "keypress": "^0.2.1",
-    "nodemon": "^2.0.7",
+    "nodemon": "^2.0.22",
     "parse-multipart": "^1.0.4",
+    "supertest": "^7.2.2",
     "underscore": "^1.11.0"
   },
   "devDependencies": {
